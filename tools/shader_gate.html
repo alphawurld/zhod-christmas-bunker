@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>shader gate</title>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head><body>
+<canvas id="view" width="320" height="180"></canvas>
+<script type="module">
+// A bare page that compiles every patched shader without booting the scene: tools/shader_gate.mjs runs it.
+const out = { ok: false, errors: [], steps: [], programs: 0 };
+window.__gate = out;
+try {
+  const THREE = await import('three');
+  const { G, U } = await import('/bunker/js/globals.js');
+  const { surface, surfaceDepth } = await import('/bunker/js/surface.js');
+  const { climate } = await import('/bunker/js/climate.js');
+  Object.assign(climate, { rain: 0, snowfall: 0, smokeRise: 1, smokeSpread: 1, fireflies: 0, blowing: 0, seaSmoke: 0, rh: 0.5, wind: 2, precip: 0, cloud: 0.1, T: 5, hour: 12, day: 180, flash: 0 });
+  climate.R = 8; climate.snowFrac = 0.5;          // rain and snow at once, so both precipitation programs are built (they are only compiled while they fall)
+  const canvas = document.getElementById('view');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
+  renderer.setSize(320, 180, false);
+  renderer.shadowMap.enabled = true;
+  renderer.debug.onShaderError = (gl, program, vs, fs) => {
+    out.errors.push('link: ' + (gl.getProgramInfoLog(program) || '').slice(0, 600) + ' | vs: ' + (gl.getShaderInfoLog(vs) || '').slice(0, 900) + ' | fs: ' + (gl.getShaderInfoLog(fs) || '').slice(0, 900));
+  };
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 16 / 9, 0.1, 2000);
+  camera.position.set(0, 6, 30); camera.lookAt(0, 2, 0);
+  G.renderer = renderer; G.scene = scene; G.camera = camera; G.width = 320; G.height = 180;
+  const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(20, 30, 10); sun.castShadow = true; scene.add(sun);
+  const hemi = new THREE.HemisphereLight(0x88aaff, 0x443322, 0.3); scene.add(hemi);
+  G.sky = { dome: new THREE.Mesh(new THREE.SphereGeometry(1, 8, 8), new THREE.MeshBasicMaterial()), light: sun, hemi, elev: 30, night: 0, exposure: 1 };
+  G.wind = { ustar: 0.3, angle: 0.4, U10: 2, sigmaU: 0.2, gustAt(x, z, o) { o[0] = 0; o[1] = 0; o[2] = 0; return o; }, windAt(x, y, z, o) { o.x = 1; o.y = 0; o.z = 0; return o; } };
+  const box = new THREE.BoxGeometry(2, 2, 2);
+  const mats = [
+    surface(new THREE.MeshStandardMaterial({ color: 0x886644 }), { id: 'gate-out' }),
+    surface(new THREE.MeshStandardMaterial({ color: 0x886644 }), { id: 'gate-in', indoor: true }),
+    surface(new THREE.MeshStandardMaterial({ color: 0x886644 }), { id: 'gate-wind', wind: true, vertexNoise: true, vertexHook: 'sWP.xyz += sWN * 0.01;' }),
+    surface(new THREE.MeshStandardMaterial({ color: 0x886644, side: THREE.DoubleSide }), { id: 'gate-in2', indoor: true, colorHook: 'sBaseRough = 1.0;' }),
+  ];
+  mats.forEach((m, i) => { const mesh = new THREE.Mesh(box, m); mesh.position.set(i * 3 - 4, 2, 0); mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh); });
+  const inst = new THREE.InstancedMesh(box, mats[1], 3); inst.position.set(0, 5, 0); inst.castShadow = inst.receiveShadow = true; scene.add(inst);
+  scene.add(new THREE.Mesh(box, surfaceDepth(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), { id: 'gate-depth', wind: true })));
+  out.steps.push('surface');
+  const { water } = await import('/bunker/js/water.js');
+  const wmesh = new THREE.Mesh(new THREE.PlaneGeometry(40, 40).rotateX(-Math.PI / 2), water.makeMaterial()); wmesh.receiveShadow = true; wmesh.position.y = 0; scene.add(wmesh);
+  renderer.compile(scene, camera); out.steps.push('water: ' + renderer.info.programs.length + ' programs so far');
+  const { particles } = await import('/bunker/js/particles.js');
+  particles.build();
+  try { particles.update(1 / 60); } catch (e) { out.steps.push('particles.update: ' + e.message); }
+  renderer.compile(scene, camera); out.steps.push('particles: ' + renderer.info.programs.length + ' programs so far');
+  try { const { birds } = await import('/bunker/js/birds.js'); birds.init(); out.steps.push('birds'); } catch (e) { out.errors.push('birds.init: ' + (e.stack || e.message)); }
+  renderer.compile(scene, camera);
+  renderer.render(scene, camera);
+  out.programs = renderer.info.programs.length;
+  out.ok = out.errors.length === 0;
+} catch (e) { out.errors.push('gate: ' + (e.stack || e.message)); }
+window.__gateDone = true;
+</script>
+</body></html>

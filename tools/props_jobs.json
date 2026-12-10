@@ -1,0 +1,40 @@
+[
+ {
+  "name": "60_woodpile",
+  "camera": [
+   -12,
+   3,
+   -2.4
+  ],
+  "look": [
+   -7.4,
+   2.7,
+   -3.2
+  ],
+  "fov": 42,
+  "season": "summer",
+  "hour": 15,
+  "wx": "clear",
+  "warm": 12,
+  "eval": "window.__tests.props()"
+ },
+ {
+  "name": "61_dock_shore",
+  "camera": [
+   -6,
+   2.2,
+   21
+  ],
+  "look": [
+   0,
+   0.9,
+   30
+  ],
+  "fov": 42,
+  "season": "summer",
+  "hour": 15,
+  "wx": "clear",
+  "water": true,
+  "warm": 12
+ }
+]

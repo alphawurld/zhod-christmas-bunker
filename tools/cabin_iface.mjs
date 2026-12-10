@@ -1,0 +1,24 @@
+// tools/cabin_iface.mjs — print the cabin's public interface for the other modules.
+import * as THREE from 'three';
+import { G, Q } from '../bunker/js/globals.js';
+import { textures } from '../bunker/js/textures.js';
+import { inits } from '../bunker/js/registry.js';
+textures.material = (name, opts = {}) => new THREE.MeshStandardMaterial({ color: 0x808080 });
+G.scene = new THREE.Scene();
+G.camera = new THREE.PerspectiveCamera();
+G.renderer = { info: { render: { calls: 0, triangles: 0 } }, capabilities: { getMaxAnisotropy: () => 1 } };
+G.climate = { snow: 20, icicles: 0.3, icicleDrip: 0, frost: 0.2, wet: 0, hour: 12 };
+G.sky = { elev: 18, night: 0 };
+const { cabin } = await import('../bunker/js/cabin.js');
+await inits.find((i) => i.name === 'cabin').fn(() => {});
+console.log('ready:', cabin.ready);
+console.log('the door group:', cabin.door.name, 'at', cabin.door.position.toArray().map((v) => v.toFixed(2)).join(', '));
+console.log('the slider group:', cabin.slider.name, 'at', cabin.slider.position.toArray().map((v) => v.toFixed(2)).join(', '));
+console.log('the eaves (' + cabin.eaves.length + '):');
+for (const e of cabin.eaves) console.log('  ' + e.map((v) => v.toFixed(2)).join(', '));
+console.log('the rail caps (' + cabin.rails.length + '):');
+for (const e of cabin.rails) console.log('  ' + e.map((v) => v.toFixed(2)).join(', '));
+console.log('the drip emitters:', G.emitters.length, G.emitters.map((e) => e.kind).join(','));
+const { lights } = await import('../bunker/js/lights.js');
+console.log('the light candidates:', lights.cands.length);
+for (const c of lights.cands) console.log('  at ' + c.pos.toArray().map((v) => v.toFixed(2)).join(', ') + ' intensity ' + c.intensity + ', range ' + c.range + ', night ' + c.night + ', indoor ' + c.indoor);

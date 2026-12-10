@@ -1,0 +1,40 @@
+[
+  {
+    "out": "lookdev/agents/cloth/31_flag_calm.png",
+    "season": "summer",
+    "wx": "clear",
+    "hour": 12,
+    "camera": [
+      19,
+      7.4,
+      21.4
+    ],
+    "look": [
+      7.8,
+      7.2,
+      20.7
+    ],
+    "fov": 32,
+    "warm": 60,
+    "pre": "(()=>{const c=window.__G.camera;window.__G.steps.push(()=>{c.position.set(19.0,7.4,21.4);c.lookAt(7.8,7.2,20.7);});})()"
+  },
+  {
+    "out": "lookdev/agents/cloth/32_flag_gale.png",
+    "season": "winter",
+    "wx": "storm",
+    "hour": 13,
+    "camera": [
+      19,
+      7.4,
+      21.4
+    ],
+    "look": [
+      7.8,
+      7.2,
+      20.7
+    ],
+    "fov": 32,
+    "warm": 70,
+    "pre": "(()=>{const c=window.__G.camera;window.__G.steps.push(()=>{c.position.set(19.0,7.4,21.4);c.lookAt(7.8,7.2,20.7);});})()"
+  }
+]

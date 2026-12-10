@@ -1,0 +1,22 @@
+[
+  {
+    "out": "lookdev/agents/cloth/40_final_check.png",
+    "season": "winter",
+    "wx": "clear",
+    "hour": 15,
+    "camera": [
+      18.4,
+      3.9,
+      15.4
+    ],
+    "look": [
+      16,
+      3.6,
+      12.5
+    ],
+    "fov": 40,
+    "warm": 60,
+    "pre": "(()=>{const c=window.__G.camera;window.__G.steps.push(()=>{c.position.set(18.4,3.9,15.4);c.lookAt(16.0,3.6,12.5);});window.__G.cloth.pieces.forEach(p=>{if(p.kind!=='flag'){p.wet=0.85;p.ice=1;}});})()",
+    "eval": "window.__tests.cloth()"
+  }
+]

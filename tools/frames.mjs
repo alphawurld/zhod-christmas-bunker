@@ -1,0 +1,23 @@
+// tools/frames.mjs — the fixed look-dev frame list (the add-on's 20 frames) plus extra frames added when a problem shows up elsewhere.
+export const FRAMES = [
+  { n: 1, name: 'lake_winter_1630_clear', shot: 'lake', season: 'winter', hour: 16.5, wx: 'clear', note: 'the hero frame' },
+  { n: 2, name: 'lake_summer_1100_clear', shot: 'lake', season: 'summer', hour: 11, wx: 'clear' },
+  { n: 3, name: 'lake_autumn_0800_fog', shot: 'lake', season: 'autumn', hour: 8, wx: 'fog' },
+  { n: 4, name: 'lake_spring_1800_light', shot: 'lake', season: 'spring', hour: 18, wx: 'light' },
+  { n: 5, name: 'lake_winter_2100_clear', shot: 'lake', season: 'winter', hour: 21, wx: 'clear', note: 'neon on, fire lit' },
+  { n: 6, name: 'lake_winter_1400_storm', shot: 'lake', season: 'winter', hour: 14, wx: 'storm', note: 'blizzard' },
+  { n: 7, name: 'water_summer_1930', shot: 'water', season: 'summer', hour: 19.5, wx: 'clear' },
+  { n: 8, name: 'porch_winter_1700_light', shot: 'porch', season: 'winter', hour: 17, wx: 'light' },
+  { n: 9, name: 'pines_autumn_1500', shot: 'pines', season: 'autumn', hour: 15, wx: 'clear' },
+  { n: 10, name: 'meadow_summer_1000', shot: 'meadow', season: 'summer', hour: 10, wx: 'clear' },
+  { n: 11, name: 'aerial_autumn_1400', shot: 'aerial', season: 'autumn', hour: 14, wx: 'clear' },
+  { n: 12, name: 'macro_spring_light', shot: 'macro', season: 'spring', hour: 10, wx: 'light' },
+  { n: 13, name: 'hearth_winter_2000', shot: 'hearth', season: 'winter', hour: 20, wx: 'clear', note: 'fire and lamps on' },
+  { n: 14, name: 'loft_winter_2200', camera: [0.9, 7.75, -3.6], look: [-2.2, 4.3, 3.6], fov: 62, season: 'winter', hour: 22, wx: 'clear', note: 'great room seen from the loft' },
+  { n: 15, name: 'kitchen_winter_0730', camera: [1.9, 4.85, 0.6], look: [-1.2, 4.1, -4.2], fov: 58, season: 'winter', hour: 7.5, wx: 'clear', note: 'dawn light plus lamps' },
+  { n: 16, name: 'kitchen_summer_1300', camera: [2.4, 4.9, 0.9], look: [-3.4, 4.0, -3.6], fov: 62, season: 'summer', hour: 13, wx: 'clear', note: 'kitchen and dining, daylight only' },
+  { n: 17, name: 'bedroom_2200', camera: [-2.4, 7.75, -1.0], look: [-5.2, 6.6, -4.0], fov: 62, season: 'winter', hour: 22, wx: 'clear', note: 'bedside lamps' },
+  { n: 18, name: 'bunk_2000', camera: [2.2, 7.75, -1.0], look: [4.6, 6.5, -4.2], fov: 62, season: 'winter', hour: 20, wx: 'clear' },
+  { n: 19, name: 'bath_0700', camera: [3.9, 4.9, -1.3], look: [5.8, 4.1, -4.4], fov: 64, season: 'winter', hour: 7, wx: 'clear' },
+  { n: 20, name: 'doorway_winter_dusk', camera: [5.35, 4.95, 6.1], look: [1.5, 4.6, 1.5], fov: 62, season: 'winter', hour: 17, wx: 'clear', note: 'walking view from the front door looking in' },
+];

@@ -1,0 +1,116 @@
+[
+  {
+    "out": "lookdev/agents/cloth/30_laundry_close.png",
+    "season": "summer",
+    "wx": "cloudy",
+    "hour": 10,
+    "camera": [
+      18.4,
+      3.9,
+      15.4
+    ],
+    "look": [
+      16,
+      3.6,
+      12.5
+    ],
+    "fov": 40,
+    "warm": 60,
+    "pre": "(()=>{const c=window.__G.camera;window.__G.steps.push(()=>{c.position.set(18.4,3.9,15.4);c.lookAt(16.0,3.6,12.5);});})()"
+  },
+  {
+    "out": "lookdev/agents/cloth/31_flag_calm.png",
+    "season": "summer",
+    "wx": "clear",
+    "hour": 12,
+    "camera": [
+      19,
+      7.4,
+      21.4
+    ],
+    "look": [
+      7.8,
+      7.2,
+      20.7
+    ],
+    "fov": 32,
+    "warm": 60,
+    "pre": "(()=>{const c=window.__G.camera;window.__G.steps.push(()=>{c.position.set(19.0,7.4,21.4);c.lookAt(7.8,7.2,20.7);});})()"
+  },
+  {
+    "out": "lookdev/agents/cloth/32_flag_gale.png",
+    "season": "winter",
+    "wx": "storm",
+    "hour": 13,
+    "camera": [
+      19,
+      7.4,
+      21.4
+    ],
+    "look": [
+      7.8,
+      7.2,
+      20.7
+    ],
+    "fov": 32,
+    "warm": 70,
+    "pre": "(()=>{const c=window.__G.camera;window.__G.steps.push(()=>{c.position.set(19.0,7.4,21.4);c.lookAt(7.8,7.2,20.7);});})()"
+  },
+  {
+    "out": "lookdev/agents/cloth/33_laundry_storm.png",
+    "season": "summer",
+    "wx": "storm",
+    "hour": 14,
+    "camera": [
+      25,
+      4.4,
+      15.6
+    ],
+    "look": [
+      16.5,
+      3.2,
+      11.4
+    ],
+    "fov": 40,
+    "warm": 70,
+    "pre": "(()=>{const c=window.__G.camera;window.__G.steps.push(()=>{c.position.set(25.0,4.4,15.6);c.lookAt(16.5,3.2,11.4);});})()"
+  },
+  {
+    "out": "lookdev/agents/cloth/34_laundry_frozen.png",
+    "season": "winter",
+    "wx": "clear",
+    "hour": 15,
+    "camera": [
+      18.4,
+      3.9,
+      15.4
+    ],
+    "look": [
+      16,
+      3.6,
+      12.5
+    ],
+    "fov": 40,
+    "warm": 60,
+    "pre": "(()=>{const c=window.__G.camera;window.__G.steps.push(()=>{c.position.set(18.4,3.9,15.4);c.lookAt(16.0,3.6,12.5);});window.__G.cloth.pieces.forEach(p=>{if(p.kind!=='flag'){p.wet=0.85;p.ice=1;}});})()"
+  },
+  {
+    "out": "lookdev/agents/cloth/35_laundry_wet.png",
+    "season": "autumn",
+    "wx": "heavy",
+    "hour": 11,
+    "camera": [
+      18.4,
+      3.9,
+      15.4
+    ],
+    "look": [
+      16,
+      3.6,
+      12.5
+    ],
+    "fov": 40,
+    "warm": 90,
+    "pre": "(()=>{const c=window.__G.camera;window.__G.steps.push(()=>{c.position.set(18.4,3.9,15.4);c.lookAt(16.0,3.6,12.5);});window.__G.cloth.pieces.forEach(p=>{if(p.kind!=='flag'){p.wet=1;p.ice=0;}});})()"
+  }
+]
